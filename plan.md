@@ -16,6 +16,10 @@ native PS4 failure through a documented, authorized flow.
 
 ## M0 — supported API and device feasibility
 
+- Run `python3 tools/spotify_m0.py --help` for the offline diagnostic and
+  `python3 -m unittest discover -s tests -p 'test_spotify_m0.py'` for its host
+  checks. The tool consumes sanitized observations only; it never authenticates
+  or contacts Spotify/PS4 and cannot establish a product pass.
 - Confirm the current Spotify Authorization Code with PKCE flow for a public
   client. Do not use a client secret or collect a user's password.
 - Define the user-consent and callback UX, including how PKCE state/verifier and

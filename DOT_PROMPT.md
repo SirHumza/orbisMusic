@@ -173,6 +173,9 @@ roadmap. M0 is a product gate, not permission to build a Spotify client.
   mock alone is not a product pass. M0 passes only when an official, consented
   control path remedies the reproduced native PS4 failure without bypassing
   Sony account linking or Spotify restrictions.
+- Use `tools/spotify_m0.py` to produce sanitized reports from operator-supplied
+  observations. It is offline, omits names/IDs, rejects credential fields, and
+  can only produce a human-review candidate. Do not treat it as hardware proof.
 - Record quota mode, Premium requirements, authorization UX, token storage and
   revocation constraints. Do not persist tokens until a reviewed user-controlled
   storage policy exists. Tests use mock responses, never real credentials.
