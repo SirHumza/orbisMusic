@@ -4,3 +4,4 @@ build-*/
 *.elf
 *.pkg
 .DS_Store
+__pycache__/
