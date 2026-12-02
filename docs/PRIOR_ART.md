@@ -15,3 +15,39 @@ No third-party source, assets or patches were copied.
 The latest design decision is in [M0 results](../m0/RESULTS.md): SDK-supported
 daemon audio is not established, so no claimed background player or pivot to a
 PS5-only implementation.
+
+## Spotless: what transfers, and what does not
+
+The [Spotless project README at ba6981d](https://github.com/abhi245y/spotless/blob/ba6981d10c39f86c4c9e10eab8be67aa923587ae/README.md)
+describes an integration with the existing PS5 Spotify app, not an independent
+Spotify decoder. At an architectural level, it adapts the app's local web
+frontend, then uses ordinary Spotify sign-in and the console's native player.
+The PS5 player already owns audio mixing and system music controls. Spotless
+therefore does not demonstrate that a separate PS5 or PS4 daemon can open an
+audio port, and its sign-in flow does not change Spotify account entitlements.
+
+Its reusable engineering ideas are compatibility checks against a known
+version and source hash, a refusal to operate when the expected input does
+not match, a verified backup and independent rollback, checksums on generated
+artifacts, and separate host/release tests. These are delivery and safety
+patterns, not code or Sony/Spotify integration mechanisms to port.
+
+[PlayStation's supported PS4 flow](https://www.playstation.com/en-us/support/subscriptions/spotify-on-playstation/)
+already documents Spotify under the PS4 system's music controls for compatible
+games, with normal account linking. That is evidence about the native player,
+not an SDK capability available to this project. A supported third-party
+Spotify controller is a different product: Spotify's
+[start/resume endpoint](https://developer.spotify.com/documentation/web-api/reference/start-a-users-playback)
+requires Premium for the listener, and
+[Development Mode](https://developer.spotify.com/documentation/web-api/concepts/quota-modes)
+separately requires Premium for the app owner and allowlists up to five users.
+That API controls Spotify playback; it does not open a PS4 sink for local PCM.
+
+Decision: keep orbisMusic a PS4 local-files player candidate. Keep the
+[daemon audio outcome](../m0/RESULTS.md) separate from the native Spotify
+experience, and validate a conventional app route only through supported
+audio and lifecycle interfaces. Do not copy GPL code or infer PS4 support
+from the PS5 frontend, version, or media service.
+
+For the supported native PS4 path and a no-change firmware 9.00 observation
+check, see [Native Spotify decision](NATIVE_SPOTIFY_PS4.md).

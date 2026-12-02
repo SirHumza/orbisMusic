@@ -71,10 +71,12 @@ device_audio=not_tested
 
 OpenOrbis output was identical to the first run and is omitted here.
 
-The environment has no configured SDK installation or LLVM cross-tools.
+The initial SDK inventory ran before LLVM cross-tools were configured.
 `make -C "$PS4_SDK_SRC/sce_stubs" -n` emitted
 `make: --bindir: No such file or directory`. That is a missing toolchain, not
-a target linker diagnostic. No daemon ELF was produced or run. The audit never
+a target linker diagnostic. No daemon ELF was produced or run. A subsequent [app-world experiment](app_probe/README.md)
+compiled an object with Clang 19.1.7, but could not link without OpenOrbis
+application CRT and import libraries. That result does not alter this gate. The audit never
 runs SDK commands; it reads committed Git blobs at HEAD, ignoring dirty files.
 The commands use POSIX shell and Git; only Linux was exercised.
 

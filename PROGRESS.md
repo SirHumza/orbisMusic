@@ -19,3 +19,8 @@
   incrementally decoded synthetic mono/stereo MP3 on Linux. Read limits, audio
   equality across short reads, corruption and I/O failure passed host checks.
   See [MP3 evidence](docs/MP3_STREAM.md). No realtime or console claim.
+- **App AudioOut probe compiled:** Clang 19.1.7 produced a FreeBSD x86-64
+  relocatable object against the exact OpenOrbis headers, and host tone tests
+  passed. The reference source checkout lacks the app CRT and import libraries;
+  LLD did not link. No device or background result.
+  See [app probe evidence](m0/app_probe/README.md).
