@@ -18,3 +18,10 @@ Reference implementation: [orbisRPC](https://github.com/SirHumza/orbisRPC).
 ## License
 
 Not chosen yet. Treat as all rights reserved until a license is added.
+
+## Development status
+
+This repo does not yet ship a player or a PS4 binary. See the [M0 evidence and
+fallback decision](m0/RESULTS.md) and [prior-art review](docs/PRIOR_ART.md).
+Run `make test` on a host to verify the SDK audit logic; this does not test
+console audio. No console deployment has been performed.
