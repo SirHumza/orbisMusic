@@ -28,3 +28,6 @@ console audio. No console deployment has been performed.
 
 The separate portable PCM ring is host-tested only. See
 [PCM evidence](docs/PCM_CORE.md) for what it does and what remains.
+
+The separate [portable library index](docs/LIBRARY_INDEX.md) is also host-only.
+It is not a PS4 music library or application yet.

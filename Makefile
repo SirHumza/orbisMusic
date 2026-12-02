@@ -3,14 +3,18 @@ CFLAGS ?= -O2
 STRICT = -std=c11 -Wall -Wextra -Wpedantic -Werror -UNDEBUG
 SAN_FLAGS ?= -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer
 
+define test_native
+	@set -e; temp=$$(mktemp -d); trap 'rm -rf "$$temp"' EXIT HUP INT TERM; \
+		for name in pcm_ring library_index; do \
+			$(CC) $(CPPFLAGS) $(STRICT) $(1) src/$$name.c tests/test_$$name.c $(LDFLAGS) -o "$$temp/test_native"; \
+			"$$temp/test_native"; \
+		done
+endef
+
 .PHONY: test asan
 test:
 	sh tests/test_audit.sh
-	@set -e; temp=$$(mktemp -d); trap 'rm -rf "$$temp"' EXIT HUP INT TERM; \
-		$(CC) $(CPPFLAGS) $(CFLAGS) $(STRICT) src/pcm_ring.c tests/test_pcm_ring.c $(LDFLAGS) -o "$$temp/test_pcm"; \
-		"$$temp/test_pcm"
+	$(call test_native,$(CFLAGS))
 
 asan:
-	@set -e; temp=$$(mktemp -d); trap 'rm -rf "$$temp"' EXIT HUP INT TERM; \
-		$(CC) $(CPPFLAGS) $(STRICT) $(SAN_FLAGS) src/pcm_ring.c tests/test_pcm_ring.c $(LDFLAGS) -o "$$temp/test_pcm"; \
-		"$$temp/test_pcm"
+	$(call test_native,$(SAN_FLAGS))

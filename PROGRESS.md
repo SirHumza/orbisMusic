@@ -11,3 +11,7 @@
   reference-model transitions and ASan/UBSan coverage on Linux. No decoder or
   device sink is integrated; this is not an M1 acceptance result.
   See [PCM evidence](docs/PCM_CORE.md).
+- **Portable library preparation verified:** a bounded local MP3 index passed
+  synthetic tag and unsafe-entry fixtures plus a 1,000-file scan under
+  ASan/UBSan on Linux. Controls, real library timing, duration and playback are
+  unverified. See [library evidence](docs/LIBRARY_INDEX.md).
