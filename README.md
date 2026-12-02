@@ -31,3 +31,6 @@ The separate portable PCM ring is host-tested only. See
 
 The separate [portable library index](docs/LIBRARY_INDEX.md) is also host-only.
 It is not a PS4 music library or application yet.
+
+The separate [MP3 stream adapter](docs/MP3_STREAM.md) incrementally decodes
+host fixtures. It does not provide playback or verify the console audio sink.
