@@ -15,3 +15,7 @@
   synthetic tag and unsafe-entry fixtures plus a 1,000-file scan under
   ASan/UBSan on Linux. Controls, real library timing, duration and playback are
   unverified. See [library evidence](docs/LIBRARY_INDEX.md).
+- **Portable MP3 preparation verified:** a pinned CC0 decoder adapter
+  incrementally decoded synthetic mono/stereo MP3 on Linux. Read limits, audio
+  equality across short reads, corruption and I/O failure passed host checks.
+  See [MP3 evidence](docs/MP3_STREAM.md). No realtime or console claim.
