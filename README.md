@@ -1,36 +1,35 @@
 # orbisMusic
 
-Background music on a jailbroken PS4 that keeps playing while a game runs, with
-track metadata bridged to [orbisRPC](https://github.com/SirHumza/orbisRPC)
-instead of opening a second Discord gateway.
+orbisMusic is developing local music playback for PS4. The **working host
+preview** lists an MP3 library and renders tracks to standard stereo WAV. It
+does not require Spotify, a network connection, or any account. PS4 output and
+background mixing are not verified; this preview is not a console binary.
 
-**Status:** design stage. M0 is the audio-feasibility gate. If daemon-world audio
-output is not reachable, the project pivots to a plugin/PKG architecture before
-any decoder work.
+```sh
+make
+build/orbismusic list "/path/to/music"
+build/orbismusic render --gain 75 "/path/to/track.mp3" "/path/to/track.wav"
+```
 
-- [Build brief](Prompt.md)
-- [Research notes](research.md)
-- [Roadmap](roadmap.md)
-- [Dot agent prompt](DOT_PROMPT.md)
+Open the output in a WAV player. On macOS, for example:
 
-Reference implementation: [orbisRPC](https://github.com/SirHumza/orbisRPC).
+```sh
+afplay "/path/to/track.wav"
+```
+
+Gain defaults to 100%; 0–100% adjusts volume without adding clipping. The
+renderer preserves the track's sample rate, converts mono to stereo, and
+never replaces an existing output. The library command lists MP3 files in
+one directory without following symlinks.
+
+- [Build, tests and error behavior](INSTALL.md)
+- [Host product evidence](docs/HOST_PLAYER.md)
+- [PS4 audio feasibility and remaining blockers](m0/RESULTS.md)
+- [Build brief](Prompt.md) · [Roadmap](roadmap.md) · [Research](research.md)
+- [Native Spotify vs. local-file playback on PS4](docs/NATIVE_SPOTIFY_PS4.md)
 
 ## License
 
-Not chosen yet. Treat as all rights reserved until a license is added.
-
-## Development status
-
-This repo does not yet ship a player or a PS4 binary. See the [M0 evidence and
-fallback decision](m0/RESULTS.md) and [prior-art review](docs/PRIOR_ART.md).
-Run `make test` on a host to verify the SDK audit logic; this does not test
-console audio. No console deployment has been performed.
-
-The separate portable PCM ring is host-tested only. See
-[PCM evidence](docs/PCM_CORE.md) for what it does and what remains.
-
-The separate [portable library index](docs/LIBRARY_INDEX.md) is also host-only.
-It is not a PS4 music library or application yet.
-
-The separate [MP3 stream adapter](docs/MP3_STREAM.md) incrementally decodes
-host fixtures. It does not provide playback or verify the console audio sink.
+The project's license is not chosen; treat project code as all rights
+reserved until a license is added. Vendored [minimp3](third_party/minimp3/UPSTREAM.md)
+and synthetic test audio have separate CC0 notices.

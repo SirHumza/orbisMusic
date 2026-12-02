@@ -24,3 +24,8 @@
   passed. The reference source checkout lacks the app CRT and import libraries;
   LLD did not link. No device or background result.
   See [app probe evidence](m0/app_probe/README.md).
+- **Working host preview:** the integrated `orbismusic` CLI lists local MP3
+  libraries and streams MP3 through the PCM ring to a machine-verified WAV.
+  Gain, bounded conversion, no-overwrite publication, and malformed input
+  were verified through CLI tests. See [host evidence](docs/HOST_PLAYER.md).
+  PS4 and native Spotify behavior remain separate and unverified.
