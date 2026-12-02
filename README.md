@@ -25,3 +25,6 @@ This repo does not yet ship a player or a PS4 binary. See the [M0 evidence and
 fallback decision](m0/RESULTS.md) and [prior-art review](docs/PRIOR_ART.md).
 Run `make test` on a host to verify the SDK audit logic; this does not test
 console audio. No console deployment has been performed.
+
+The separate portable PCM ring is host-tested only. See
+[PCM evidence](docs/PCM_CORE.md) for what it does and what remains.
