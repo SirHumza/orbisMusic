@@ -1,4 +1,14 @@
-# orbisMusic — research notes
+# Archived research: local-file audio concept
+
+This file preserves the original local-file music-player research. Local-file
+decoding and daemon audio are no longer the product scope; see [Prompt.md](Prompt.md)
+and [plan.md](plan.md) for the current Spotify-control scope. Treat all claims
+below as historical hypotheses or platform constraints, not authorization to build a
+local player or pivot to Spotify cache modification.
+
+---
+
+# Original local-audio research notes
 
 Status: desk research plus inference from orbisRPC's proven constraints. Hardware
 measurements are missing. Tags: `[fact]`, `[evidence]`, `[open]`, `[risk]`.

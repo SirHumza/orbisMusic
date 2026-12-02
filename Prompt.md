@@ -1,54 +1,57 @@
-# orbisMusic — build brief
+# orbisMusic — product scope
 
-## Mission
-Background music on a jailbroken PS4 that keeps playing while a game runs, and
-publishes the current track to Discord presence through orbisRPC instead of
-opening a second gateway connection.
+## Purpose
 
-## Non-goals
-- Not a music *store* or a streaming client. No accounts, no DRM, no catalogue.
-- Not a media-server browser. Local files only; optionally an HTTP source the user
-  configures themselves.
-- Not a replacement for the system music player on unmodified consoles.
-- No lyric fetching, no artwork scraping, no telemetry.
+Investigate whether Spotify's documented authorization and control flows can
+fix a reproduced, user-relevant failure in the native PS4 Spotify experience.
+A stock app that already works is only the baseline; see the canonical
+[plan](plan.md) for the product gate.
 
-## Why this exists
-PS4's built-in USB music player is limited and dies on some titles. A homebrew
-daemon that decodes locally and mixes alongside game audio solves a real gap, and
-orbisRPC already solves the hard part of presence.
+## In scope
 
-## Constraints
-- Daemon-world linking only (`libkernel_web`, `libSceLibcInternal`, `libSceNet`,
-  `libSceSystemService`). Audio output module availability in daemon world is the
-  first thing to prove — see `research.md` §2. If audio is app-world only, this
-  project becomes a plugin/PKG app and the plan changes.
-- Single-owner reactor, no worker threads. Decode must be chunked and interruptible
-  by the reactor loop, never a blocking decode of a whole file.
-- Never restart after a system-wide fault. A failed track is a skipped track.
-- Presence goes through orbisRPC's local interface. Do not open a second Discord
-  connection and do not require the user's token.
-- Guest profile plays nothing and publishes nothing.
+- Use Sony's supported PS4 Spotify setup and linking flow unchanged.
+- Evaluate an optional controller using Spotify Authorization Code with PKCE
+  and documented Web API endpoints. Require explicit Spotify user consent.
+- Evaluate documented API control only as a candidate fix for a reproduced
+  native-PS4 failure. Leave audio playback and mixing to Spotify.
+- Keep any future orbisRPC metadata bridge optional and privacy-controlled by
+  the publisher. It must not open another Discord connection.
 
-## Deliverables
-1. `decoder` — chunked MP3 (minimp3) and FLAC (dr_flac) with a fixed PCM ring
-   buffer. OGG/Vorbis (stb_vorbis) only if the ring buffer survives its pull API.
-2. `mixer` — formats to the console output rate, applies a configured gain, and
-   holds a hard ceiling so game audio is never clipped by the music.
-3. `library` — bounded index of `/data/music` (path, duration, title tag, mtime).
-   No recursive symlink following, no more than N entries.
-4. `presence bridge` — sends `{playing, title, artist, elapsed}` to orbisRPC; the
-   publisher decides fields. Music presence must degrade to nothing when orbisRPC
-   is absent.
-5. Controls: next/prev/pause/volume via a local HTTP or FTP-adjacent control
-   surface, plus optional gamepad shortcut if a safe hook exists.
+## Out of scope
 
-## Acceptance criteria
-- Plays a 3-minute MP3 end to end with no dropout under a running retail title.
-- CPU and memory measured, not estimated; reported per track length.
-- Corrupt file skips with a reason code and playback continues with the next track.
-- Removing orbisRPC leaves playback unaffected and presence clean.
-- Elapsed time in presence matches the audible position within 2 seconds.
+- Spotify cache/frontend patching, Sony account-linking bypass, private
+  protocols, extracting tokens from the native app, or altering Sony/Spotify
+  software.
+- DRM circumvention, audio capture, decryption, re-streaming, or a replacement
+  Spotify decoder/player.
+- Handling Spotify passwords, embedding client secrets, or printing/storing
+  credentials in source, logs, or test fixtures. Authorization tokens require
+  an explicitly designed, user-controlled storage policy before implementation.
+- PS5 support or claims that PS4 is an API-controllable Spotify Connect device
+  without direct evidence.
 
-## Definition of done
-Measured on console, output pasted: track played, CPU/RSS sampled, presence tile
-observed. "It builds" is not done.
+Spotless is PS5 feasibility prior art, not a port target. It patches a cached
+Spotify frontend to avoid Sony account linking; that behavior and its GPL-3.0
+code are not to be reproduced or copied. Only non-product engineering ideas
+such as version checks, rollback, and test discipline may inform this project.
+
+## Platform constraints
+
+- Target PS4 and GoldHEN. Do not mix daemon-world code with app-world libraries.
+- Keep Spotify's own app responsible for authentication, streaming, DRM, and
+  audio output. Any external control must use the documented Web API and an
+  OAuth flow approved for a public client; no client secret in a console build.
+- A host mock or API schema check is not evidence that the PS4 app is visible or
+  controllable. Hardware observations require exact firmware/app context and
+  must not expose account identifiers or authorization data.
+- Missing Spotify, API access, or orbisRPC must fail closed with no credentials
+  leaked and no attempt to bypass linking or device restrictions.
+
+## Completion evidence
+
+Do not claim product success from native playback, Connect discovery, API
+device visibility, or controls alone. An explicitly authorized test must first
+reproduce a concrete native-PS4 failure and then show a documented control path
+fixing it without bypassing platform requirements. Report account tier, app
+mode, device visibility, and failures without personal identifiers. See
+[plan.md](plan.md) for gates and current status.

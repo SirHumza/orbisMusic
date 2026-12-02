@@ -17,20 +17,25 @@ If you are opened inside one repo, own that repo end to end.
 
 ## PS4 first — do not drift
 
-Every deliverable targets a jailbroken **PS4** running GoldHEN. The objective is
-an excellent PS4 experience: daemon-world payloads, firmware 5.05–13.52, no PC
-runtime, no companion app, no second gateway connection, no PS5-only APIs.
+Every deliverable targets a jailbroken **PS4** running GoldHEN. For orbisMusic,
+the product question is whether documented Spotify authorization and control can
+fix a reproduced failure in the native PS4 Spotify experience. Daemon payloads
+target firmware 5.05–13.52; no PC runtime, companion app, second gateway
+connection, or PS5-only APIs.
 
-PS5 projects such as Spotless are prior art, not the target. Read them for
-architecture, persistence, verification, tests, and release discipline. Do not
-port PS5 assumptions into PS4 payloads, and do not turn orbisMusic into a PS5
-Spotify client. If a PS4 daemon-world approach is impossible, write the pivot and
-justify it with evidence before changing platforms.
+Spotless is PS5 prior art, not a port target. It patches Spotify's cached
+frontend to avoid Sony account linking. Never copy or reproduce that patch,
+modify the native app/cache, bypass account linking, or extract native-app
+tokens. Use Spotless only for general verification, rollback, and release ideas.
+A stock PS4 Spotify app that already works is a baseline, not a product result.
+If no supported fix for a reproduced failure exists, stop feature implementation
+and record the blocker instead of changing platforms or inventing a bypass.
 
 ## Read before writing code
 
-- The repo's `Prompt.md`, `research.md`, and `roadmap.md` where present. They are
-  the spec. For orbisRPC, read `AGENTS.md`, `README.md`, `PROGRESS_LOG.md`,
+- The repo's `Prompt.md` and `plan.md` where present; they are the canonical
+  scope and plan. Treat `roadmap.md` as a pointer when a plan exists, and
+  archived research as context only. For orbisRPC, read `AGENTS.md`, `README.md`, `PROGRESS_LOG.md`,
   `docs/DAEMON.md`, `docs/PRODUCTION.md`, and `SECURITY.md`.
 - **orbisRPC** as the PS4 implementation reference:
   https://github.com/SirHumza/orbisRPC. Reuse its build, test, logging,
@@ -53,8 +58,9 @@ summaries. Update the comparison when a design decision changes.
 
 ## Definition of done for this responsibility
 
-Every milestone in each repo's `roadmap.md` is implemented, tested, and
-documented, and orbisRPC meets the quality bar below:
+Every milestone in each repo's canonical `plan.md` (or `roadmap.md` where no
+`plan.md` exists) is implemented, tested, and documented, and orbisRPC meets the
+quality bar below:
 
 - code and host tests that run on macOS with no console attached;
 - `make test` and `make asan` green after every milestone;
@@ -150,28 +156,37 @@ file, no sqlite.
 Then M1 sampler, M2 durability, M3 GoldHEN import, M4 export, M5 release,
 exactly as `roadmap.md` defines them.
 
-## orbisMusic — full roadmap
+## orbisMusic — supported Spotify feasibility and control
 
-M0 is a gate, not a music player. Prove or disprove that a daemon-world payload
-can open an audio sink and play a sine tone while a retail title runs. If it
-fails, write the plugin/PKG pivot architecture and continue there.
+Follow `Prompt.md` and `plan.md`. Do not implement the former local-file player
+roadmap. M0 is a product gate, not permission to build a Spotify client.
 
-- Desk analysis: inspect the daemon payload SDK used by orbisRPC
-  (`~/ps4-payload-sdk` or `PS4_PAYLOAD_SDK`) and the OpenOrbis toolchain. Record
-  which audio modules/stubs exist and whether `libSceAudioOut` is app-world only.
-- Build a minimal throwaway probe under `m0/`: open the default port at 48 kHz
-  stereo S16, submit a short sine tone in small buffers, log open/format/output
-  results, exit cleanly. Use the orbisRPC daemon-world build pattern.
-- If linking audio is impossible or violates the daemon-world rule, stop at the
-  link failure and write that as the M0 answer. Do not fake a working build.
-- Do not deploy or inject the probe. Do not write to `/data` or the console.
-  Provide exact build/run commands and the klog lines that prove pass/fail.
-- Write `m0/RESULTS.md` with the module table, link result, build output,
-  pass/fail criteria, and the pivot recommendation if audio is app-world only.
+- First record the official native PS4 Spotify baseline on an already installed
+  app and existing linked session. Reproduce a specific user-relevant failure
+  with exact firmware, app version where available, and steps. Do not sign in,
+  relink, update, reset, or alter the installed app during observation.
+- Separately assess Spotify's documented public-client Authorization Code with
+  PKCE and Web API controls. Never collect passwords or use an embedded client
+  secret. Determine whether the PS4 appears in the device API, is unrestricted,
+  and whether a documented API action fixes the reproduced failure.
+- Working native playback, Connect discovery, API device visibility, or a host
+  mock alone is not a product pass. M0 passes only when an official, consented
+  control path remedies the reproduced native PS4 failure without bypassing
+  Sony account linking or Spotify restrictions.
+- Record quota mode, Premium requirements, authorization UX, token storage and
+  revocation constraints. Do not persist tokens until a reviewed user-controlled
+  storage policy exists. Tests use mock responses, never real credentials.
+- If no failure is reproduced, or if the only failure is Sony account linking,
+  device restriction, or a missing supported API capability, stop implementation
+  and document the blocker. No cache patch, private protocol, token extraction,
+  app-world import graft, or local-file-player pivot is allowed.
+- A future M1 may implement only the minimal documented controls proven by M0,
+  with expiry, denial, restriction, rate-limit, sign-out, and revocation tests.
+  Do not release until Spotify distribution/quota requirements are understood.
 
-After the gate, continue through chunked decode and ring buffer, controls and
-library, the orbisRPC presence bridge, optional formats, and release hygiene,
-exactly as `roadmap.md` defines them.
+Write `docs/M0.md` with the exact source revisions, observation context,
+reproduction, result, and whether each claim is desk research, mock, or owner-run
+console evidence. Never fabricate hardware evidence.
 
 ## Autonomy and approvals
 

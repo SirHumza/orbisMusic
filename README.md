@@ -1,19 +1,27 @@
 # orbisMusic
 
-Background music on a jailbroken PS4 that keeps playing while a game runs, with
-track metadata bridged to [orbisRPC](https://github.com/SirHumza/orbisRPC)
-instead of opening a second Discord gateway.
+Explore supported Spotify playback control on jailbroken PS4 using the native
+Spotify app and documented Spotify authorization. The project will not patch
+Spotify or bypass Sony account linking.
 
-**Status:** design stage. M0 is the audio-feasibility gate. If daemon-world audio
-output is not reachable, the project pivots to a plugin/PKG architecture before
-any decoder work.
+## Scope and status
 
-- [Build brief](Prompt.md)
-- [Research notes](research.md)
-- [Roadmap](roadmap.md)
-- [Dot agent prompt](DOT_PROMPT.md)
+The [product scope](Prompt.md) and [milestone plan](plan.md) are canonical. The
+first milestone is a product gate: reproduce a concrete native PS4 failure,
+then prove a supported API/control path remedies it. Device visibility or an
+already-working stock app alone does not qualify.
 
-Reference implementation: [orbisRPC](https://github.com/SirHumza/orbisRPC).
+Sony documents official PS4 Spotify playback, Quick Menu controls, and Spotify
+Connect from a phone. [Spotless](https://github.com/abhi245y/spotless) is PS5
+prior art whose cached-frontend patch and account-linking bypass are expressly
+out of scope. See [research notes](research.md)
+for the archived local-audio research and current evidence limits.
+
+## Development
+
+This checkout is in scope and feasibility work. There is no supported PS4
+controller command yet. Follow the gates in [plan.md](plan.md) before adding
+runtime code.
 
 ## License
 
