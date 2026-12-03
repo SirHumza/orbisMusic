@@ -1,0 +1,23 @@
+name: M0 host checks
+
+on:
+  push:
+    branches:
+      - main
+      - "dot/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Run offline M0 checks
+        run: make test

@@ -7,8 +7,8 @@ observations are true.
 ## Run
 
 ```sh
+make test
 python3 tools/spotify_m0.py --help
-python3 -m unittest discover -s tests -p 'test_spotify_m0.py'
 ```
 
 To assess a sanitized response from Spotify's documented

@@ -14,12 +14,24 @@ An already-working native app or API-visible device is baseline evidence only,
 not product acceptance. A controller is justified only if it fixes a reproduced
 native PS4 failure through a documented, authorized flow.
 
+## M0 progress — 2026-12-03
+
+No native PS4 failure has been reproduced, and no API remediation has been
+demonstrated. M0 remains **blocked on owner-authorized evidence**; no standalone
+controller is in scope. Official support confirms the existing PS4 app and
+controls, but does not publish a minimum PS4 system-software version for Spotify
+or a 9.00 compatibility statement. Research detail and the current service
+check are in [PROGRESS.md](PROGRESS.md).
+
 ## M0 — supported API and device feasibility
 
 - Run `python3 tools/spotify_m0.py --help` for the offline diagnostic and
-  `python3 -m unittest discover -s tests -p 'test_spotify_m0.py'` for its host
-  checks. The tool consumes sanitized observations only; it never authenticates
-  or contacts Spotify/PS4 and cannot establish a product pass.
+  `make test` for its host checks. The tool consumes sanitized observations
+  only; it never authenticates or contacts Spotify/PS4 and cannot establish a
+  product pass.
+- Check current official Spotify/Sony documentation for the native login,
+  account-linking, device, and firmware support boundary. A reported failure
+  must be specific and reproducible before proposing a fix.
 - Confirm the current Spotify Authorization Code with PKCE flow for a public
   client. Do not use a client secret or collect a user's password.
 - Define the user-consent and callback UX, including how PKCE state/verifier and
@@ -78,7 +90,7 @@ Never represent a mock or documentation review as hardware evidence.
 
 ## Spotify platform constraints to recheck
 
-As checked on 2026-12-02, Spotify documents PKCE for clients that cannot keep
+As checked on 2026-12-03, Spotify documents PKCE for clients that cannot keep
 a secret. Its device API
 states that some models are omitted and `is_restricted=true` devices accept no
 Web API commands. Start/Resume Playback requires the listener to have Premium.

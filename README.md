@@ -22,8 +22,9 @@ for the archived local-audio research and current evidence limits.
 This checkout is in scope and feasibility work. There is no supported PS4
 controller command yet. The [offline M0 diagnostic](tools/README.md) validates
 sanitized evidence without authenticating or contacting Spotify. Run its host
-checks with `python3 -m unittest discover -s tests -p 'test_spotify_m0.py'`.
-Follow the gates in [plan.md](plan.md) before adding runtime code.
+checks with `make test`. Current support research and blockers are in
+[PROGRESS.md](PROGRESS.md). Follow the gates in [plan.md](plan.md) before adding
+runtime code.
 
 ## License
 
